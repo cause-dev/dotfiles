@@ -44,12 +44,6 @@
       "variants": []
     },
     {
-      "path": "home/.ssh/config",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    },
-    {
       "path": "home/Templates/text.txt",
       "autosave": true,
       "encrypt": false,
