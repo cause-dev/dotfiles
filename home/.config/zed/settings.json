@@ -1,0 +1,228 @@
+{
+	"auto_update": false,
+ "file_types": {
+		"Django": ["**/templates/**/*.html"]
+	},
+	"project_panel": {
+		"dock": "right"
+	},
+	"outline_panel": {
+		"dock": "right"
+	},
+	"collaboration_panel": {
+		"dock": "right"
+	},
+	"git_panel": {
+		"dock": "right"
+	},
+	"prettier": {
+		"allowed": true
+	},
+	"agent": {
+		"dock": "left",
+		"default_profile": "ask",
+		"default_model": {
+			"provider": "openrouter",
+			"model": "minimax/minimax-m2.5",
+			"enable_thinking": true
+		},
+		"favorite_models": [
+			{
+				"provider": "google",
+				"model": "gemini-3-flash-preview",
+				"enable_thinking": true,
+				"effort": "high"
+			},
+			{
+				"provider": "openrouter",
+				"model": "minimax/minimax-m2.5",
+				"enable_thinking": true
+			}
+		],
+		"model_parameters": []
+	},
+	"agent_servers": {
+		"cursor": {
+			"type": "registry"
+		},
+		"github-copilot-cli": {
+			"type": "registry"
+		},
+		"codex-acp": {
+			"type": "registry"
+		},
+		"claude-acp": {
+			"type": "registry"
+		}
+	},
+	"telemetry": {
+		"diagnostics": false,
+		"metrics": false,
+		"anthropic_retention": false
+	},
+	"proxy": "",
+	"autosave": "on_window_change",
+
+	"use_podman": true,
+	"dev_container_use_buildkit": true,
+
+	"markdown_preview": {
+		"font_family": "Adwaita Sans"
+	},
+
+	"ui_font_family": "Adwaita Sans",
+	"buffer_font_family": "Adwaita Mono",
+
+	"icon_theme": "Material Icon Theme",
+
+	"ui_font_size": 16,
+	"buffer_font_size": 15,
+
+	"theme": {
+  "mode": "system",
+  "light": "Noctalia Light",
+  "dark": "VSCode Dark Modern"
+ },
+
+	"format_on_save": "on",
+
+	"languages": {
+		"JSONC": {
+			"indent_guides": {
+				"background_coloring": "disabled",
+				"coloring": "indent_aware"
+			},
+			"soft_wrap": "prefer_line",
+			"formatter": [
+				{
+					"language_server": {
+						"name": "biome"
+					}
+				}
+			]
+		},
+		"JSON5": {
+			"indent_guides": {
+				"coloring": "indent_aware"
+			},
+			"soft_wrap": "prefer_line"
+		},
+		"Python": {
+			"language_servers": ["ty", "ruff"],
+			"formatter": {
+				"language_server": {
+					"name": "ruff"
+				}
+			},
+			"code_actions_on_format": {
+				"source.organizeImports.ruff": true,
+				"source.fixAll.ruff": true
+			}
+		},
+
+		"JavaScript": {
+			"formatter": {
+				"language_server": {
+					"name": "biome"
+				}
+			},
+			"code_actions_on_format": {
+				"source.organizeImports.biome": true,
+				"source.fixAll.biome": true
+			}
+		},
+
+		"TypeScript": {
+			"formatter": {
+				"language_server": {
+					"name": "biome"
+				}
+			},
+			"code_actions_on_format": {
+				"source.organizeImports.biome": true,
+				"source.fixAll.biome": true
+			}
+		},
+
+		"TSX": {
+			"formatter": {
+				"language_server": {
+					"name": "biome"
+				}
+			},
+			"code_actions_on_format": {
+				"source.organizeImports.biome": true,
+				"source.fixAll.biome": true
+			}
+		},
+
+		"JSON": {
+			"soft_wrap": "editor_width",
+			"formatter": {
+				"language_server": {
+					"name": "biome"
+				}
+			},
+			"code_actions_on_format": {
+				"source.fixAll.biome": true
+			}
+		},
+
+		"CSS": {
+			"language_servers": [
+				"tailwindcss-intellisense-css",
+				"!vscode-css-language-server",
+				"..."
+			]
+		},
+
+		"Markdown": {
+			"formatter": {
+				"language_server": {
+					"name": "biome"
+				}
+			}
+		},
+		"Just": {
+			"formatter": {
+				"external": {
+					"command": "just",
+					"arguments": ["--fmt", "--justfile", "-"]
+				}
+			}
+		}
+	},
+
+	"lsp": {
+		"just-lsp": {
+			"binary": {
+				"path": "/var/home/arslan/.local/bin/just-lsp",
+				"arguments": [],
+				"ignore_system_version": false
+			}
+		},
+		"biome": {
+			"binary": {
+				"path": "/var/home/arslan/.local/bin/biome",
+				"arguments": ["lsp-proxy"]
+			}
+		},
+		"docker-language-server": {
+			"binary": {
+				"path": "/var/home/arslan/.local/bin/docker-language-server",
+				"arguments": ["start", "--stdio"]
+			},
+			"initialization_options": {
+				"telemetry": "off"
+			}
+		},
+		"tailwindcss-language-server": {
+			"settings": {
+				"classFunctions": ["cva", "cx"],
+				"experimental": {
+					"classRegex": ["[cls|className]\\s\\:\\=\\s\"([^\"]*)\""]
+				}
+			}
+		}
+	}
+}

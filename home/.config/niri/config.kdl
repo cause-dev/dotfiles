@@ -1,0 +1,26 @@
+spawn-at-startup "noctalia"
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// You can also set this to null to disable saving screenshots to disk.
+// screenshot-path null
+
+debug {
+  // Allows notification actions and window activation from Noctalia.
+  honor-xdg-activation-with-invalid-serial
+}
+
+include "animations.kdl"
+include "input.kdl"
+include "output.kdl"
+include "window-rules.kdl"
+include "layout.kdl"
+include "binds.kdl"
+
+include "noctalia.kdl"

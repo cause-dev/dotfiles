@@ -14,6 +14,24 @@
       "variants": []
     },
     {
+      "path": "home/.config/niri",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/noctalia",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/zed/settings.json",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.gitconfig",
       "autosave": true,
       "encrypt": false,
@@ -47,6 +65,7 @@
   "exclude": [],
   "recipients": [],
   "permissions": {
-    "home/.config/fish/fish_variables.TYKrc1": 384
+    "home/.config/fish/fish_variables.TYKrc1": 384,
+    "home/.config/zed/settings.json": 384
   }
 }

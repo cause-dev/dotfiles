@@ -1,0 +1,123 @@
+[bar.default]
+position = "top"
+enabled = true
+margin_ends = 0
+margin_edge = 0
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+widget_spacing = 6
+
+# Pill capsules
+capsule = true
+capsule_fill = "surface_container"
+capsule_thickness = 0.76
+capsule_opacity = 1.0
+
+# Bar layout
+start  = ["control-center", "workspaces", "active_window"]
+center = ["clock", "media"]
+end    = ["group:net", "group:system", "session"]
+
+# Pill 1: Wi-Fi icon + live download speed
+[[bar.default.capsule_group]]
+id = "net"
+members = ["net_down", "network"]
+fill = "surface_container"
+padding = 6.0
+opacity = 1.0
+widget_spacing = 10
+
+# Pill 2: Volume + Brightness + Battery
+[[bar.default.capsule_group]]
+id = "system"
+members = ["volume", "brightness", "battery"]
+fill = "surface_container"
+padding = 6.0
+opacity = 1.0
+widget_spacing = 8
+
+# ── Left (start) ──────────────────────────────────────────────
+[widget.control-center]
+glyph = "noctalia"
+
+[widget.workspaces]
+# style = "regular"
+
+[widget.active_window]
+display = "icon_and_text"
+min_length = 80
+max_length = 260
+title_scroll = "on_hover"
+show_empty_label = false
+
+# ── Center ────────────────────────────────────────────────────
+[widget.clock]
+format = "{:%a %d %b · %I:%M %p}"  # e.g. "Sat 21 Nov · 01:25 AM"
+tooltip_format = "{:%A, %B %d, %Y}"
+
+[widget.media]
+artist_first = true
+hide_when_no_media = true
+max_length = 220
+title_scroll = "on_hover"
+
+# ── Right (end) ───────────────────────────────────────────────
+[widget.network]
+show_label = false
+vpn_status = "replace"
+
+[widget.net_down]
+type = "sysmon"
+stat = "net_rx"
+visualization = "none"
+network_speed_unit = "auto"
+show_value = true
+
+[widget.volume]
+device = "output"
+show_glyph = true
+show_label = true
+
+[widget.brightness]
+show_glyph = true
+show_label = true
+
+[widget.battery]
+device = "auto"
+display_mode = "graphic"
+show_label = true
+label_content = "percent"
+
+[widget.session]
+glyph = "shutdown"
+
+[system.monitor]
+network_poll_seconds = 1.0
+
+[idle]
+behavior_order = ["lock", "suspend"]
+pre_action_fade_seconds = 5.0
+
+[idle.behavior.lock]
+enabled = true
+timeout = 600
+action = "lock"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 660
+action = "lock_and_suspend"
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+
+[hooks]
+battery_chargin = "noctalia msg power-set performance"
+battery_plugged     = "noctalia msg power-set performance"
+battery_discharging = "noctalia msg power-set balanced"
+started = "grep -qx 1 /sys/class/power_supply/*/online 2>/dev/null && noctalia msg power-set performance || noctalia msg power-set balanced"
