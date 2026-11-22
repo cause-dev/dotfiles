@@ -1,0 +1,19 @@
+[tools]
+biome = "latest"
+bun = "latest"
+go = "latest"
+node = "26"
+rust-analyzer = "latest"
+taplo = "latest"
+uv = "latest"
+
+[dotfiles]
+"~/.bashrc" = { mode = "track" }
+"~/.config/fish" = {}
+"~/.config/mise" = { mode = "track" }
+"~/.config/niri" = { mode = "track" }
+"~/.config/noctalia" = { mode = "track" }
+"~/.config/zed/settings.json" = { mode = "track" }
+"~/.gitconfig" = { mode = "track" }
+"~/.local/bin/show_all.sh" = { mode = "track" }
+"~/Templates/text.txt" = { mode = "track" }
