@@ -44,12 +44,6 @@
       "variants": []
     },
     {
-      "path": "home/.ssh/authorized_keys",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    },
-    {
       "path": "home/.ssh/config",
       "autosave": true,
       "encrypt": false,
