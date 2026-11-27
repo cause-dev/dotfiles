@@ -4,6 +4,10 @@ set -euo pipefail
 EXCLUDE_FILES=("LICENSE" "cosign.pub" ".gitignore" "*.lock" "package-lock.json" "*.log")
 MAX_BYTES=100000   # skip files bigger than ~100 KB
 
+if [[ ${1:-} == "-c" ]]; then
+  exec "$0" | wl-copy
+fi
+
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 \
   || { echo "Not inside a git repo" >&2; exit 1; }
 
