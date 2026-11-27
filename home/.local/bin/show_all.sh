@@ -1,41 +1,35 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-EXCLUDE_DIRS=(".git" "node_modules")
-EXCLUDE_FILES=("*.log" "*.bin" "LICENSE" "cosign.pub" ".gitignore")
+EXCLUDE_FILES=("LICENSE" "cosign.pub" ".gitignore" "*.lock" "package-lock.json" "*.log")
+MAX_BYTES=100000   # skip files bigger than ~100 KB
+
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 \
+  || { echo "Not inside a git repo" >&2; exit 1; }
+
+list() { git ls-files --cached --others --exclude-standard | sort; }
 
 echo "===== DIRECTORY TREE ====="
-tree -a -I "$(IFS="|"; echo "${EXCLUDE_DIRS[*]}")"
+list | tree --fromfile -a
 
 echo -e "\n===== FILE CONTENTS ====="
+list | while IFS= read -r f; do
+  [[ -f $f ]] || continue            # deleted but not yet committed
+  base=${f##*/}
 
-# Build find command safely using arrays
-find_cmd=(find .)
+  skip=0
+  for p in "${EXCLUDE_FILES[@]}"; do
+    [[ $base == $p ]] && { skip=1; break; }
+  done
+  (( skip )) && continue
 
-# Directory pruning
-find_cmd+=(
-  \( -type d
-)
+  [[ -s $f ]] || continue                              # empty file
+  grep -Iq . "$f" || continue                          # binary file
+  if (( $(stat -c %s "$f") > MAX_BYTES )); then
+    printf '\n--- %s (skipped: too large) ---\n' "$f"
+    continue
+  fi
 
-for dir in "${EXCLUDE_DIRS[@]}"; do
-  find_cmd+=( -name "$dir" -o )
+  printf '\n--- %s ---\n' "$f"
+  cat "$f"
 done
-unset 'find_cmd[${#find_cmd[@]}-1]'  # remove last -o
-
-find_cmd+=(
-  \) -prune -o \( -type f
-)
-
-# File exclusions
-for pattern in "${EXCLUDE_FILES[@]}"; do
-  find_cmd+=( ! -name "$pattern" )
-done
-
-# Actions
-find_cmd+=(
-  -exec printf "\n--- %s ---\n" {} \;
-  -exec cat {} \;
-  \)
-)
-
-# Execute
-"${find_cmd[@]}"
