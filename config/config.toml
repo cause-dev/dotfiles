@@ -1,11 +1,16 @@
 [tools]
 biome = "latest"
 bun = "latest"
+clang = "latest"
 go = "latest"
 node = "26"
 rust-analyzer = "latest"
 taplo = "latest"
 uv = "latest"
+
+[env]
+CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER = "clang"
+CC = "clang"
 
 [dotfiles]
 "~/.bashrc" = { mode = "track" }
