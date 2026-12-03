@@ -14,7 +14,7 @@ CC = "clang"
 
 [dotfiles]
 "~/.bashrc" = { mode = "track" }
-"~/.config/fish" = {}
+"~/.config/fish" = { mode = "track" }
 "~/.config/mise" = { mode = "track" }
 "~/.config/niri" = { mode = "track" }
 "~/.config/noctalia" = { mode = "track" }
