@@ -22,3 +22,6 @@ CC = "clang"
 "~/.gitconfig" = { mode = "track" }
 "~/.local/bin/show_all.sh" = { mode = "track" }
 "~/Templates/text.txt" = { mode = "track" }
+
+[history]
+exclude = ["~/.config/mise/config.local.toml"]

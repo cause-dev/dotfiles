@@ -56,7 +56,9 @@
       "variants": []
     }
   ],
-  "exclude": [],
+  "exclude": [
+    "~/.config/mise/config.local.toml"
+  ],
   "recipients": [],
   "permissions": {
     "home/.config/fish/fish_variables.TYKrc1": 384,
