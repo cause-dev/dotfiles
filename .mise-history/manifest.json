@@ -38,12 +38,6 @@
       "variants": []
     },
     {
-      "path": "home/.gitconfig",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    },
-    {
       "path": "home/.local/bin/show_all.sh",
       "autosave": true,
       "encrypt": false,

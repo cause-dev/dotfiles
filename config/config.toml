@@ -31,6 +31,15 @@ uv = "latest"
 CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER = "clang"
 CC = "clang"
 
+[bootstrap.settings.git]
+user.name = "cause-dev"
+user.email = "cause.dev@proton.me"
+gpg.format = "ssh"
+commit.gpgSign = false
+init.defaultBranch = "main"
+pull.rebase = true
+core.editor = "zed --wait"
+
 [dotfiles]
 "~/.bashrc" = { mode = "track" }
 "~/.config/fish" = { mode = "track" }
@@ -38,7 +47,6 @@ CC = "clang"
 "~/.config/niri" = { mode = "track" }
 "~/.config/noctalia" = { mode = "track" }
 "~/.config/zed/settings.json" = { mode = "track" }
-"~/.gitconfig" = { mode = "track" }
 "~/.local/bin/show_all.sh" = { mode = "track" }
 "~/Templates/text.txt" = { mode = "track" }
 
