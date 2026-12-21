@@ -40,6 +40,13 @@ init.defaultBranch = "main"
 pull.rebase = true
 core.editor = "zed --wait"
 
+[bootstrap.ssh.config."github.com"]
+host_name = "github.com"
+user = "git"
+identity_file = "~/.ssh/id_ed25519"
+identities_only = true
+add_keys_to_agent = "yes"
+
 [bootstrap.packages]
 "flatpak-user:com.icons8.Lunacy" = "latest"
 "flatpak-user:io.ente.auth" = "latest"
