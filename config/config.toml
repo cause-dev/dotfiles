@@ -26,6 +26,7 @@ uv = "latest"
 "npm:dockerfile-language-server-nodejs" = "latest"
 "npm:vscode-langservers-extracted" = "latest"
 "npm:yaml-language-server" = "latest"
+"npm:@tailwindcss/language-server" = "latest"
 
 [env]
 CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER = "clang"
